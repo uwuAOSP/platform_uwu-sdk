@@ -55,6 +55,7 @@ enum class GalleryScreen {
     Illustration,
     Search,
     Expressive,
+    StatusCard,
 }
 
 @Composable
@@ -85,6 +86,10 @@ fun GalleryApp() {
     ) { screen ->
         stateHolder.SaveableStateProvider(screen.name) {
             when (screen) {
+                GalleryScreen.StatusCard ->
+                    org.uwuaosp.compose.gallery.pages.StatusCardPage(
+                        onBack = { currentScreen = GalleryScreen.Home }
+                    )
                 GalleryScreen.Expressive ->
                     org.uwuaosp.compose.gallery.pages.ExpressivePage(
                         onBack = { currentScreen = GalleryScreen.Home }

@@ -198,4 +198,41 @@
     <string name="glif_continue">继续</string>
     <string name="glif_done">完成</string>
     <string name="glif_not_now">暂不设置</string>
+    <!-- Status card -->
+    <string name="status_card_title">状态卡片</string>
+    <string name="status_card_description">图标切换、加载形变、波浪进度与主操作</string>
+    <string name="status_card_controls">演示控制</string>
+    <string name="status_card_controls_summary">仅模拟状态，不会联网、安装或重启设备。</string>
+    <string name="status_card_enabled">启用主操作</string>
+    <string name="status_card_summary">显示摘要</string>
+    <string name="status_card_sample_summary">示例传输 · 2.05 GB</string>
+    <string name="status_card_idle">已是最新</string>
+    <string name="status_card_loading">检查中</string>
+    <string name="status_card_available">发现更新</string>
+    <string name="status_card_downloading">下载中</string>
+    <string name="status_card_paused">已暂停</string>
+    <string name="status_card_ready">下载完成</string>
+    <string name="status_card_installing">安装中</string>
+    <string name="status_card_reboot">待重启</string>
+    <string name="status_card_failed">检查失败</string>
+    <string name="status_card_idle_title">您的设备已是最新版本</string>
+    <string name="status_card_loading_title">正在检查更新</string>
+    <string name="status_card_available_title">有可用的系统更新</string>
+    <string name="status_card_downloading_title">正在下载更新</string>
+    <string name="status_card_paused_title">下载已暂停</string>
+    <string name="status_card_ready_title">更新已准备就绪</string>
+    <string name="status_card_installing_title">正在刷入更新</string>
+    <string name="status_card_reboot_title">重启以完成更新</string>
+    <string name="status_card_failed_title">暂时无法检查更新</string>
+    <string name="status_card_check_action">检查更新</string>
+    <string name="status_card_download_action">下载更新</string>
+    <string name="status_card_pause_action">暂停下载</string>
+    <string name="status_card_resume_action">继续下载</string>
+    <string name="status_card_install_action">安装更新</string>
+    <string name="status_card_installing_action">正在刷入</string>
+    <string name="status_card_reboot_action">模拟重启</string>
+    <string name="status_card_retry_action">重试</string>
+    <string name="status_card_error_summary">无法连接服务器</string>
+    <string name="status_card_progress" formatted="true">%1$d%% · %2$d MB / 2.05 GB</string>
+    <string name="status_card_cancel_download">取消下载</string>
 </resources>

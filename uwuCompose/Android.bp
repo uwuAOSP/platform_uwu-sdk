@@ -13,14 +13,18 @@ android_library {
 
     static_libs: [
         "androidx.compose.animation_animation",
+        "androidx.compose.animation_animation-core",
         "androidx.compose.foundation_foundation",
         "androidx.compose.foundation_foundation-layout",
         "androidx.compose.material3_material3",
         "androidx.compose.material_material-icons-extended",
+        "androidx.compose.material_material-ripple",
         "androidx.compose.runtime_runtime",
         "androidx.compose.runtime_runtime-saveable",
         "androidx.compose.ui_ui",
         "androidx.compose.ui_ui-graphics",
+        "androidx.graphics_graphics-shapes",
+        "com.google.android.material_material",
     ],
 
     kotlincflags: ["-Xjvm-default=all"],

@@ -41,6 +41,14 @@ fun HomePage(onNavigate: (GalleryScreen) -> Unit) {
             SettingsSection(stringResource(R.string.category_expressive)) {
                 item {
                     PreferenceRow(
+                        title = stringResource(R.string.status_card_title),
+                        summary = stringResource(R.string.status_card_description),
+                        icon = Icons.Outlined.ViewAgenda,
+                        onClick = { onNavigate(GalleryScreen.StatusCard) },
+                    )
+                }
+                item {
+                    PreferenceRow(
                         title = stringResource(R.string.category_expressive),
                         summary = stringResource(R.string.desc_expressive),
                         icon = Icons.Outlined.AutoAwesome,

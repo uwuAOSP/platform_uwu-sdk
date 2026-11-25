@@ -34,7 +34,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    buildTypes { release { isMinifyEnabled = false } }
+    buildTypes {
+        all {
+            isMinifyEnabled = true
+            isShrinkResources = true
+        }
+    }
 }
 
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }

@@ -31,7 +31,7 @@
     <string name="desc_illustration">全宽插图头部</string>
 
     <!-- Component subtitles -->
-    <string name="subtitle_footer">Footer 和 FooterLegacy</string>
+    <string name="subtitle_footer">SettingsFooter</string>
     <string name="subtitle_category">SettingsCategory</string>
     <string name="subtitle_topintro">SettingsTopIntro</string>
     <string name="subtitle_typography">rememberSettingsTypography</string>
@@ -90,8 +90,8 @@
     <string name="footer_text_content">这是提供附加说明的底部文字。底部说明用于显示补充说明、免责声明或使用提示。</string>
     <string name="footer_custom_title">自定义底部说明</string>
     <string name="footer_custom_content">此底部说明使用内容插槽模式，允许使用自定义 Composable 内容构建更复杂的底部布局。</string>
-    <string name="footer_legacy_title">传统底部说明</string>
-    <string name="footer_legacy_content">传统底部说明变体使用水平行布局，图标位于内容的左侧。</string>
+    <string name="footer_legacy_title">SettingsFooterLegacy</string>
+    <string name="footer_legacy_content">此横向底部说明将图标置于左侧，并可随当前设置更新说明内容。</string>
 
     <!-- Category page -->
     <string name="category_section1">外观</string>

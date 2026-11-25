@@ -37,7 +37,7 @@
     <string name="desc_search">App list and settings search fields</string>
 
     <!-- Component subtitles -->
-    <string name="subtitle_footer">Footer &amp; FooterLegacy</string>
+    <string name="subtitle_footer">SettingsFooter</string>
     <string name="subtitle_category">SettingsCategory</string>
     <string name="subtitle_topintro">SettingsTopIntro</string>
     <string name="subtitle_typography">rememberSettingsTypography</string>
@@ -113,8 +113,8 @@
     <string name="footer_text_content">This is a footer text that provides additional information about the settings on this page. Footers are used to display supplementary notes, disclaimers, or helpful tips.</string>
     <string name="footer_custom_title">Custom Footer</string>
     <string name="footer_custom_content">This footer uses the content slot pattern, allowing for more complex footer layouts with custom composable content.</string>
-    <string name="footer_legacy_title">Legacy Footer</string>
-    <string name="footer_legacy_content">The legacy footer variant uses a horizontal row layout with the icon placed to the left of the content.</string>
+    <string name="footer_legacy_title">SettingsFooterLegacy</string>
+    <string name="footer_legacy_content">This horizontal footer keeps the icon on the left and updates its explanation with the current setting.</string>
 
     <!-- Category page -->
     <string name="category_section1">Appearance</string>

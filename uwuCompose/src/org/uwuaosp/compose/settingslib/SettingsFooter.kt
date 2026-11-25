@@ -13,7 +13,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 
 // Compatibility entry points for applications using the original settingslib package.
 @Composable
-fun SettingsFooter(text: String) = org.uwuaosp.compose.widget.ui.SettingsFooter(text = text)
+@JvmOverloads
+fun SettingsFooter(
+    text: String,
+    modifier: Modifier = Modifier,
+    icon: ImageVector = Icons.Outlined.Info,
+) = org.uwuaosp.compose.widget.ui.SettingsFooter(text = text, modifier = modifier, icon = icon)
 
 @Composable
 fun SettingsFooter(
@@ -26,3 +31,20 @@ fun SettingsFooter(
         icon = icon,
         content = content,
     )
+
+@Composable
+@JvmOverloads
+fun SettingsFooterLegacy(
+    text: String,
+    modifier: Modifier = Modifier,
+    icon: ImageVector = Icons.Outlined.Info,
+) = org.uwuaosp.compose.widget.ui.SettingsFooterLegacy(text, modifier, icon)
+
+@Composable
+fun SettingsFooterLegacy(
+    modifier: Modifier = Modifier,
+    icon: ImageVector = Icons.Outlined.Info,
+    content: @Composable () -> Unit,
+) = org.uwuaosp.compose.widget.ui.SettingsFooterLegacy(
+    modifier = modifier, icon = icon, content = content,
+)

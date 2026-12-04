@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 /** State and actions are supplied by the host, following AOSP Spa's preference model contract. */
 interface PreferenceModel {
     val title: String
-    val summary: () -> String?
+    val summary: () -> CharSequence?
         get() = { null }
 
     val icon: (@Composable () -> Unit)?
@@ -29,7 +29,7 @@ interface PreferenceModel {
 fun Preference(model: PreferenceModel, modifier: Modifier = Modifier) {
     PreferenceRow(
         title = model.title,
-        summary = model.summary(),
+        summary = model.summary()?.toString(),
         modifier = modifier,
         iconContent = model.icon,
         enabled = model.enabled(),
@@ -37,22 +37,26 @@ fun Preference(model: PreferenceModel, modifier: Modifier = Modifier) {
     )
 }
 
-/** A null callback disables interaction while preserving the current checked state. */
+/** A null checked value represents loading; a null callback leaves the switch non-interactive. */
 interface SwitchPreferenceModel : PreferenceModel {
-    val checked: () -> Boolean
+    val checked: () -> Boolean?
+    val changeable: () -> Boolean
+        get() = { true }
     val onCheckedChange: ((Boolean) -> Unit)?
 }
 
 @Composable
 fun SwitchPreference(model: SwitchPreferenceModel, modifier: Modifier = Modifier) {
     val summary = model.summary()
+    val checked = model.checked()
     SwitchPreferenceRow(
         title = model.title,
-        summary = summary.orEmpty(),
-        checked = model.checked(),
+        summary = summary?.toString().orEmpty(),
+        checked = checked ?: false,
         onCheckedChange = { model.onCheckedChange?.invoke(it) },
         modifier = modifier,
-        enabled = model.enabled() && model.onCheckedChange != null,
+        enabled = model.enabled() && model.changeable() && checked != null &&
+            model.onCheckedChange != null,
         iconContent = model.icon,
         showSummary = summary != null,
     )

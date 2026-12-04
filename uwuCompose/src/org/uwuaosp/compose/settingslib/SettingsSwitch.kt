@@ -11,6 +11,20 @@ import androidx.compose.ui.graphics.vector.ImageVector
 
 // Compatibility entry points for applications using the original settingslib package.
 @Composable
+fun TwoTargetSwitchPreference(
+    model: org.uwuaosp.compose.widget.preference.SwitchPreferenceModel,
+    primaryEnabled: () -> Boolean = { true },
+    primaryOnClick: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) =
+    org.uwuaosp.compose.widget.preference.TwoTargetSwitchPreference(
+        model = model,
+        primaryEnabled = primaryEnabled,
+        primaryOnClick = primaryOnClick,
+        modifier = modifier,
+    )
+
+@Composable
 fun MainSwitchPreference(
     title: String? = null,
     checked: Boolean,
@@ -56,12 +70,12 @@ fun SwitchPreferenceRow(
 fun PrimarySwitchPreferenceRow(
     title: String,
     summary: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    onClick: () -> Unit,
+    checked: Boolean?,
+    onCheckedChange: ((Boolean) -> Unit)?,
+    onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    switchEnabled: Boolean = enabled,
+    switchEnabled: Boolean = true,
     icon: ImageVector? = null,
     iconContent: (@Composable () -> Unit)? = null,
     index: Int = 0,

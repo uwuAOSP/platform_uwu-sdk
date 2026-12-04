@@ -8,13 +8,10 @@
 package org.uwuaosp.compose.widget.preference
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -33,7 +30,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
@@ -126,12 +122,12 @@ fun SwitchPreferenceRow(
 fun PrimarySwitchPreferenceRow(
     title: String,
     summary: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    onClick: () -> Unit,
+    checked: Boolean?,
+    onCheckedChange: ((Boolean) -> Unit)?,
+    onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    switchEnabled: Boolean = enabled,
+    switchEnabled: Boolean = true,
     icon: ImageVector? = null,
     iconContent: (@Composable () -> Unit)? = null,
     index: Int = 0,
@@ -144,56 +140,33 @@ fun PrimarySwitchPreferenceRow(
         } else {
             LocalPreferenceGroupPosition.current
         }
-    Box(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .alpha(if (enabled) 1f else SettingsDimension.disabledAlpha)
-                .clip(preferenceShape(position))
-                .background(MaterialTheme.colorScheme.surfaceBright)
-    ) {
-        Row(
-            modifier =
-                Modifier.fillMaxWidth()
-                    .heightIn(min = SettingsDimension.preferenceMinHeight)
-                    .padding(horizontal = SettingsDimension.preferencePadding),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Row(
-                modifier =
-                    Modifier.weight(1f)
-                        .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (iconContent != null) {
-                    PreferenceLeadingIcon(iconContent)
-                } else {
-                    PreferenceIcon(icon)
-                }
-                Column(modifier = Modifier.weight(1f).padding(vertical = 16.dp)) {
-                    PreferenceTitle(title)
-                    if (showSummary) {
-                        PreferenceSummary(summary)
-                    }
-                }
+    val leadingIcon: (@Composable () -> Unit)? =
+        if (iconContent != null) {
+            iconContent
+        } else if (icon != null) {
+            {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    modifier = Modifier.size(SettingsDimension.itemIconSize),
+                )
             }
-            Spacer(modifier = Modifier.width(16.dp))
-            Box(
-                modifier =
-                    Modifier.width(1.dp)
-                        .height(40.dp)
-                        .clip(RoundedCornerShape(1.dp))
-                        .background(MaterialTheme.colorScheme.outlineVariant)
-            )
-            Spacer(modifier = Modifier.width(16.dp))
-            SettingsSwitch(
-                checked = checked,
-                onCheckedChange = onCheckedChange,
-                enabled = enabled && switchEnabled,
-                modifier = Modifier.align(Alignment.CenterVertically),
-            )
+        } else {
+            null
         }
-    }
+    TwoTargetSwitchPreference(
+        model = object : SwitchPreferenceModel {
+            override val title = title
+            override val summary = { if (showSummary) summary else null }
+            override val checked = { checked }
+            override val changeable = { switchEnabled }
+            override val onCheckedChange = onCheckedChange
+            override val icon = leadingIcon
+        },
+        primaryEnabled = { enabled },
+        primaryOnClick = onClick,
+        modifier = modifier.clip(preferenceShape(position)),
+    )
 }
 
 @Composable

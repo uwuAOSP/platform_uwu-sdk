@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.uwuaosp.compose.framework.theme.SettingsDimension
 
 /**
  * Expressive SettingsLib two-target layout. Primary navigation and switch state are independent.
@@ -53,7 +54,7 @@ fun TwoTargetSwitchPreference(
     Row(
         modifier = modifier.fillMaxWidth()
             .background(MaterialTheme.colorScheme.surfaceBright)
-            .padding(end = 16.dp),
+            .padding(end = SettingsDimension.preferencePadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
@@ -65,10 +66,10 @@ fun TwoTargetSwitchPreference(
                 )
                 .fillMaxWidth()
                 .semantics(mergeDescendants = true) {}
-                .heightIn(min = 72.dp),
+                .heightIn(min = SettingsDimension.preferenceMinHeight),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Spacer(Modifier.width(16.dp))
+            Spacer(Modifier.width(SettingsDimension.preferencePadding))
             model.icon?.let { icon ->
                 Box(
                     modifier = contentModifier.size(40.dp),
@@ -79,7 +80,8 @@ fun TwoTargetSwitchPreference(
                 Spacer(Modifier.width(12.dp))
             }
             Column(
-                modifier = contentModifier.weight(1f).padding(vertical = 12.dp)
+                modifier = contentModifier.weight(1f)
+                    .padding(vertical = SettingsDimension.preferenceVerticalPadding)
             ) {
                 Text(
                     text = model.title,
